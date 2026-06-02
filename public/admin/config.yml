@@ -1,0 +1,130 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+
+  # ── ARTICLES ────────────────────────────────────────────────────────────────
+  - name: articles
+    label: Articles
+    label_singular: Article
+    folder: content/articles
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{title}} — {{category}} ({{date}})"
+    fields:
+      - { label: "Slug (URL)", name: slug, widget: string, hint: "Use lowercase with hyphens, e.g. rcc-beam-design" }
+      - { label: Title, name: title, widget: string }
+      - { label: Excerpt, name: excerpt, widget: text }
+      - label: Category
+        name: category
+        widget: select
+        options:
+          - Fundamentals
+          - RCC Design
+          - Steel Design
+          - Foundation
+          - Drawings
+          - Seismic Design
+          - Pre-stressed Concrete
+          - General
+      - { label: "Publish Date", name: date, widget: date, format: "YYYY-MM-DD" }
+      - { label: "Read Time", name: readTime, widget: string, default: "5 min read" }
+      - { label: "Featured Article", name: featured, widget: boolean, default: false }
+      - label: Tags
+        name: tags
+        widget: list
+        allow_add: true
+        field: { label: Tag, name: tag, widget: string }
+      - { label: Content, name: body, widget: markdown }
+
+  # ── GALLERY ─────────────────────────────────────────────────────────────────
+  - name: gallery
+    label: Gallery
+    label_singular: Gallery Item
+    folder: content/gallery
+    create: true
+    slug: "{{id}}"
+    extension: json
+    format: json
+    fields:
+      - { label: ID, name: id, widget: string, hint: "Unique ID, e.g. g9" }
+      - { label: Title, name: title, widget: string }
+      - label: Category
+        name: category
+        widget: select
+        options:
+          - RCC Structures
+          - Steel Structures
+          - Foundation
+          - Bridges
+          - Seismic
+          - General
+      - { label: Description, name: description, widget: text }
+      - { label: "Image URL", name: imageUrl, widget: string, hint: "Paste a direct image URL or upload an image" }
+      - label: Tags
+        name: tags
+        widget: list
+        field: { label: Tag, name: tag, widget: string }
+
+  # ── VIDEOS ──────────────────────────────────────────────────────────────────
+  - name: videos
+    label: Videos
+    label_singular: Video
+    folder: content/videos
+    create: true
+    slug: "{{id}}"
+    extension: json
+    format: json
+    fields:
+      - { label: ID, name: id, widget: string, hint: "Unique ID, e.g. v7" }
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: text }
+      - { label: "YouTube Video ID", name: youtubeId, widget: string, hint: "The part after watch?v= in the YouTube URL" }
+      - { label: Duration, name: duration, widget: string, hint: "e.g. 45:30", default: "00:00" }
+      - label: Category
+        name: category
+        widget: select
+        options:
+          - RCC Design
+          - Steel Design
+          - Foundation
+          - Drawings
+          - Seismic Design
+          - General
+      - { label: "Publish Date", name: date, widget: date, format: "YYYY-MM-DD" }
+
+  # ── RESOURCES ───────────────────────────────────────────────────────────────
+  - name: resources
+    label: Resources
+    label_singular: Resource
+    folder: content/resources
+    create: true
+    slug: "{{id}}"
+    extension: json
+    format: json
+    fields:
+      - { label: ID, name: id, widget: string, hint: "Unique ID, e.g. r9" }
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: text }
+      - label: "File Type"
+        name: type
+        widget: select
+        options: [PDF, Excel, DWG, ZIP, Word]
+      - { label: "File Size", name: size, widget: string, hint: "e.g. 2.5 MB" }
+      - label: Category
+        name: category
+        widget: select
+        options:
+          - IS Codes
+          - Handbooks
+          - Spreadsheets
+          - Templates
+          - Notes
+          - Software
+      - { label: "Download URL", name: downloadUrl, widget: string, hint: "Direct link to the file" }
